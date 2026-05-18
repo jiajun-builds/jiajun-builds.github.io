@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  Personal Portfolio Template                                  ║
+  ║  Based on teemoweng.github.io                                 ║
+  ║                                                               ║
+  ║  HOW TO USE                                                   ║
+  ║  1. Search for all TODO comments and replace the values       ║
+  ║  2. Drop your avatar image into this folder, update src       ║
+  ║  3. Drop your resume PDF into this folder, update href        ║
+  ║  4. Deploy to GitHub Pages (push to main branch)              ║
+  ║                                                               ║
+  ║  BILINGUAL SUPPORT                                            ║
+  ║  Every piece of text has both an `en` and `zh` version        ║
+  ║  inside the i18n object in the <script> block below.         ║
+  ║  Update both when you change any content.                     ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- TODO: Update title, description, and og:url with your name and site URL -->
+<title>Jiajun Ye | Consumer Insights, Research &amp; Analytics</title>
+<meta name="description" content="Portfolio of Jiajun Ye — consumer insights, market research, and analytics experience across fintech, retail, and consumer sectors." />
+<meta property="og:title" content="Jiajun Ye | Consumer Insights, Research &amp; Analytics" />
+<meta property="og:description" content="Portfolio of Jiajun Ye — consumer insights, market research, and analytics experience across fintech, retail, and consumer sectors." />
+<meta property="og:url" content="https://jiajun-builds.github.io/" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://jiajun-builds.github.io/assets/avatar.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Jiajun Ye | Consumer Insights, Research &amp; Analytics" />
+<meta name="twitter:description" content="Portfolio of Jiajun Ye — consumer insights, market research, and analytics experience across fintech, retail, and consumer sectors." />
+<meta name="twitter:image" content="https://jiajun-builds.github.io/assets/avatar.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- TODO: Optionally update favicon initials and color to match your brand -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a1530'/><text x='16' y='24' font-family='JetBrains Mono, monospace' font-size='18' font-weight='700' fill='%23ffffff' text-anchor='middle'>JY</text></svg>">
+
+<style>
+:root {
+  --bg: #f7f8fc;
+  --bg2: #edf1f8;
+  --bg3: #e1e8f3;
+  --fg: #0f172a;
+  --fg2: #334155;
+  --fg3: #64748b;
+  --accent: #0a1530;
+  --accent2: #16305e;
+  --accent-contrast: #ffffff;
+  --border: rgba(10,21,48,0.12);
+  --card: rgba(255,255,255,0.7);
+  --card-hover: rgba(255,255,255,0.9);
+  --shadow: 0 8px 32px rgba(10,21,48,0.10);
+  --radius: 12px;
+}
+[data-theme="dark"] {
+  --bg: #0b101d;
+  --bg2: #111827;
+  --bg3: #192338;
+  --fg: #edf2ff;
+  --fg2: #c3d0e8;
+  --fg3: #7d8daa;
+  --accent: #8fa7da;
+  --accent2: #abc0ea;
+  --accent-contrast: #0a1530;
+  --border: rgba(143,167,218,0.18);
+  --card: rgba(255,255,255,0.04);
+  --card-hover: rgba(143,167,218,0.08);
+  --shadow: 0 8px 32px rgba(0,0,0,0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  transition: background 0.4s, color 0.4s;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 60px;
+  background: rgba(247,248,252,0.82);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.4s;
+}
+[data-theme="dark"] nav { background: rgba(11,16,29,0.82); }
+.nav-logo { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent); letter-spacing: 0.05em; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { color: var(--fg2); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent); }
+.nav-controls { display: flex; align-items: center; gap: 12px; }
+.btn-icon { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--fg2); cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-family: 'JetBrains Mono', monospace; }
+.btn-icon:hover { border-color: var(--accent); color: var(--accent); }
+.lang-toggle { display: flex; gap: 4px; background: var(--bg3); border-radius: 8px; padding: 3px; }
+.lang-btn { padding: 4px 10px; border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; background: transparent; color: var(--fg3); transition: all 0.2s; letter-spacing: 0.05em; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+.lang-btn.active { background: var(--accent); color: var(--accent-contrast); }
+
+/* ── HERO ── */
+#hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+canvas#particles { position: absolute; inset: 0; z-index: 0; }
+.hero-content { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 340px; gap: 80px; align-items: center; max-width: 1100px; width: 100%; padding: 0 40px; }
+.hero-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 20px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 99px; }
+.hero-name { font-size: clamp(40px, 6vw, 72px); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 20px; }
+.hero-name span { color: var(--accent); }
+.hero-cname { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--fg3); letter-spacing: 0.12em; margin: -6px 0 18px; }
+.hero-typing { font-family: 'JetBrains Mono', monospace; font-size: 16px; color: var(--fg2); margin-bottom: 28px; min-height: 24px; }
+.cursor { display: inline-block; width: 2px; height: 1em; background: var(--accent); margin-left: 2px; vertical-align: middle; animation: blink 1s step-end infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.hero-desc { font-size: 15px; line-height: 1.75; color: var(--fg2); max-width: 520px; margin-bottom: 36px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary { padding: 12px 28px; background: var(--accent); color: var(--accent-contrast); border: none; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+.btn-outline { padding: 12px 28px; background: transparent; border: 1px solid var(--border); color: var(--fg); border-radius: 8px; font-weight: 500; font-size: 14px; cursor: pointer; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Avatar — uses CSS initials by default; replace with <img> if you have a photo */
+.hero-avatar { display: flex; align-items: center; justify-content: center; }
+.avatar-wrap { position: relative; width: 260px; height: 260px; }
+.avatar-wrap::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 1px solid var(--accent); opacity: 0.3; animation: pulse-ring 3s ease-in-out infinite; }
+.avatar-wrap::after { content: ''; position: absolute; inset: -20px; border-radius: 50%; border: 1px solid var(--accent); opacity: 0.1; animation: pulse-ring 3s ease-in-out infinite 0.5s; }
+@keyframes pulse-ring { 0%,100%{transform:scale(1);opacity:0.3} 50%{transform:scale(1.04);opacity:0.15} }
+.avatar-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid var(--border); filter: grayscale(10%); }
+.avatar-initials { width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--border); background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 72px; font-weight: 700; color: var(--accent); letter-spacing: -0.04em; font-family: 'Space Grotesk', sans-serif; }
+.avatar-badge { position: absolute; bottom: 8px; right: 8px; background: var(--accent); color: var(--accent-contrast); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+
+.hero-scroll { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--fg3); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; animation: float 2s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+.scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--accent), transparent); }
+
+/* ── SECTIONS ── */
+section { padding: 100px 40px; max-width: 1100px; margin: 0 auto; }
+.section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 8px; }
+.section-title { font-size: clamp(28px, 4vw, 42px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 48px; }
+.section-title span { color: var(--accent); }
+
+/* ── NEWS ── */
+.news-list { display: flex; flex-direction: column; gap: 0; }
+.news-item { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--border); opacity: 0; transform: translateY(20px); transition: all 0.5s; }
+.news-item.visible { opacity: 1; transform: none; }
+.news-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg3); padding-top: 3px; }
+.news-text { font-size: 15px; line-height: 1.6; color: var(--fg2); }
+.news-text strong { color: var(--fg); }
+
+/* ── PROJECTS ── */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+.project-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: all 0.3s; cursor: pointer; opacity: 0; transform: translateY(24px); }
+.project-card.visible { opacity: 1; transform: none; }
+.project-card:hover { border-color: var(--accent); background: var(--card-hover); transform: translateY(-4px); box-shadow: var(--shadow); }
+.project-img-placeholder { width: 100%; height: 180px; background: var(--bg3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: relative; overflow: hidden; }
+.project-img-placeholder::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,255,255,0.015) 8px, rgba(255,255,255,0.015) 16px); }
+.project-img-real::before { display: none; }
+.project-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.project-img-placeholder-icon { font-size: 32px; z-index: 1; }
+.project-img-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--fg3); z-index: 1; }
+.project-badge { position: absolute; top: 12px; left: 12px; background: var(--accent); color: var(--accent-contrast); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.05em; z-index: 2; }
+.project-body { padding: 20px; }
+.project-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.project-sub { font-size: 12px; color: var(--fg3); margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; }
+.project-desc { font-size: 13px; color: var(--fg2); line-height: 1.6; margin-bottom: 16px; }
+.project-links { display: flex; gap: 8px; }
+.project-link { font-size: 12px; color: var(--accent); text-decoration: none; padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; transition: all 0.2s; font-family: 'JetBrains Mono', monospace; }
+.project-link:hover { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+.projects-footer { margin-top: 28px; display: flex; justify-content: center; }
+
+/* ── TIMELINE ── */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(to bottom, var(--accent), transparent); }
+.tl-item { position: relative; padding-bottom: 40px; opacity: 0; transform: translateX(-16px); transition: all 0.5s; }
+.tl-item.visible { opacity: 1; transform: none; }
+.tl-item::before { content: ''; position: absolute; left: -36px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); transition: background 0.3s; }
+.tl-item:hover::before { background: var(--accent); }
+.tl-period { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-bottom: 4px; letter-spacing: 0.05em; }
+.tl-role { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+.tl-company { font-size: 14px; color: var(--fg2); margin-bottom: 6px; }
+.tl-desc { font-size: 13px; color: var(--fg3); line-height: 1.6; }
+
+/* ── EDUCATION ── */
+.edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.edu-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; transition: all 0.3s; opacity: 0; transform: translateY(20px); }
+.edu-card.visible { opacity: 1; transform: none; }
+.edu-card:hover { border-color: var(--accent); background: var(--card-hover); }
+.edu-period { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-bottom: 8px; }
+.edu-school { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.edu-degree { font-size: 13px; color: var(--fg2); }
+
+/* ── SKILLS ── */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.skill-group { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; opacity: 0; transform: translateY(20px); transition: all 0.4s; }
+.skill-group.visible { opacity: 1; transform: none; }
+.skill-group:hover { border-color: var(--accent); }
+.skill-cat { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-tag { font-size: 12px; padding: 4px 10px; background: var(--bg3); color: var(--fg2); border-radius: 6px; border: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; }
+
+/* ── CONTACT ── */
+.contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.contact-info p { color: var(--fg2); line-height: 1.75; margin-bottom: 28px; font-size: 15px; }
+.contact-links { display: flex; flex-direction: column; gap: 12px; }
+.contact-link { display: flex; align-items: center; gap: 12px; color: var(--fg2); text-decoration: none; font-size: 14px; padding: 12px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; transition: all 0.2s; }
+.contact-link:hover { border-color: var(--accent); color: var(--accent); }
+.contact-link-icon { width: 20px; text-align: center; color: var(--accent); }
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: 12px; color: var(--fg3); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; }
+.form-input, .form-textarea { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; color: var(--fg); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; transition: border-color 0.2s; outline: none; }
+.form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+.form-textarea { min-height: 120px; resize: vertical; }
+.form-submit { padding: 12px; background: var(--accent); color: #000; border: none; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; transition: all 0.2s; margin-top: 4px; }
+.form-submit:hover { background: var(--accent2); }
+
+/* ── FOOTER ── */
+footer { border-top: 1px solid var(--border); padding: 32px 40px; text-align: center; color: var(--fg3); font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+footer span { color: var(--accent); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero-content { grid-template-columns: 1fr; gap: 40px; padding: 0 20px; text-align: center; }
+  .hero-avatar { order: -1; }
+  .hero-actions { justify-content: center; }
+  .hero-desc { margin: 0 auto 36px; }
+  section { padding: 60px 20px; }
+  .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* ── GITHUB MODAL ── */
+#github-modal { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px; }
+#github-modal.open { display: flex; }
+.github-panel { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 640px; max-height: 85vh; overflow-y: auto; box-shadow: var(--shadow); }
+.github-panel-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 24px 24px 16px; position: sticky; top: 0; background: var(--bg2); border-radius: 16px 16px 0 0; border-bottom: 1px solid var(--border); }
+.github-repos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px 24px; }
+@media (max-width: 520px) { .github-repos-grid { grid-template-columns: 1fr; } }
+.github-repo-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 8px; transition: all 0.2s; }
+.github-repo-card:hover { border-color: var(--accent); background: var(--card-hover); }
+.github-repo-name { font-size: 14px; font-weight: 600; color: var(--fg); font-family: 'JetBrains Mono', monospace; }
+.github-repo-desc { font-size: 12px; color: var(--fg2); line-height: 1.5; flex: 1; }
+.github-repo-meta { display: flex; gap: 8px; align-items: center; }
+.github-lang-badge { font-size: 11px; padding: 2px 8px; background: var(--bg3); color: var(--accent); border-radius: 4px; border: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; }
+.github-stars { font-size: 11px; color: var(--fg3); font-family: 'JetBrains Mono', monospace; }
+.github-repo-links { display: flex; gap: 6px; margin-top: 4px; }
+.github-link-code { font-size: 12px; color: var(--accent); text-decoration: none; padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; transition: all 0.2s; font-family: 'JetBrains Mono', monospace; }
+.github-link-code:hover { border-color: var(--accent); }
+.github-link-live { font-size: 12px; color: var(--accent-contrast); text-decoration: none; padding: 4px 10px; background: var(--accent); border-radius: 6px; font-weight: 600; transition: all 0.2s; font-family: 'JetBrains Mono', monospace; }
+.github-link-live:hover { background: var(--accent2); }
+.github-panel-footer { text-align: center; padding: 0 24px 20px; }
+.github-footer-link { font-size: 12px; color: var(--fg3); text-decoration: none; font-family: 'JetBrains Mono', monospace; transition: color 0.2s; }
+.github-footer-link:hover { color: var(--accent); }
+.github-status { text-align: center; padding: 40px; color: var(--fg3); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<!-- TODO: Update nav-logo to your initials or handle -->
+<nav>
+  <div class="nav-logo">jy<span style="color:var(--fg3)">.</span>dev</div>
+  <ul class="nav-links">
+    <li><a href="#news" data-i18n="nav_news">News</a></li>
+    <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+    <li><a href="#experience" data-i18n="nav_experience">Experience</a></li>
+    <li><a href="#education" data-i18n="nav_education">Education</a></li>
+    <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="nav-controls">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('zh')">中</button>
+    </div>
+    <button class="btn-icon" onclick="toggleTheme()" title="Toggle theme" id="theme-btn">☀</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-content">
+    <div class="hero-text">
+      <!-- TODO: Update hero_tag in i18n to reflect your focus areas -->
+      <div class="hero-tag" data-i18n="hero_tag">Consumer Insights · Research · Analytics</div>
+      <!-- TODO: Replace "Wang" and "Ming." with your first and last name -->
+      <h1 class="hero-name">Jiajun<br><span>Ye.</span></h1>
+      <div class="hero-cname">叶嘉骏</div>
+      <div class="hero-typing"><span id="typing-text"></span><span class="cursor"></span></div>
+      <!-- TODO: Update hero_desc in i18n with your background -->
+      <p class="hero-desc" data-i18n="hero_desc">
+        Imperial College Business School MSc in Strategic Marketing graduate with 3+ years of market research and consumer insights experience across fintech, retail, and consumer sectors. Now seeking consumer insights, research, and strategy roles in the UK.
+      </p>
+      <div class="hero-actions">
+        <!-- TODO: Place your resume PDF in this folder and update the filename in downloadResume() below -->
+        <a class="btn-primary" href="#" onclick="downloadResume()" data-i18n="btn_resume">↓ Download Resume</a>
+        <a class="btn-outline" href="#contact" data-i18n="btn_contact">Get in Touch</a>
+        <!-- TODO: Update github.com/yourusername in openGithubModal() and the footer link below -->
+        <button type="button" class="btn-outline" onclick="openGithubModal()" data-i18n="btn_github">⌥ GitHub</button>
+      </div>
+    </div>
+    <div class="hero-avatar">
+      <div class="avatar-wrap">
+        <!--
+          TODO: Replace the initials block below with an <img> tag once you have a photo:
+          <img src="avatar.jpg" alt="Your Name">
+        -->
+        <img src="assets/avatar.png" alt="Portrait illustration of Jiajun Ye">
+        <!-- TODO: Update avatar_badge in i18n, e.g. "@ Your University" -->
+        <div class="avatar-badge" data-i18n="avatar_badge">@ Imperial</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span data-i18n="scroll_hint">scroll</span>
+  </div>
+</section>
+
+<!-- NEWS -->
+<!-- TODO: Replace all news items with your own milestones, newest first -->
+<section id="news">
+  <div class="section-label" data-i18n="section_news">Latest</div>
+  <h2 class="section-title reveal" data-i18n="title_news">What's <span>New</span></h2>
+  <div class="news-list">
+    <div class="news-item">
+      <div class="news-date">2025.09</div>
+      <div class="news-text" data-i18n="news_1">🔍 Graduated from Imperial and actively seeking <strong>consumer insights and analyst roles in the UK</strong>.</div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2024.09</div>
+      <div class="news-text" data-i18n="news_2">🎓 Started <strong>MSc in Strategic Marketing</strong> at <strong>Imperial College Business School</strong>.</div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2021.03</div>
+      <div class="news-text" data-i18n="news_3">📊 Joined <strong>Ipsos</strong> and began building cross-sector research experience in fintech, banking, and consumer insights.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<!-- TODO: Replace with your own projects. Add/remove .project-card blocks as needed. -->
+<!-- To use a real image: replace .project-img-placeholder with <img src="project.png" style="width:100%;height:180px;object-fit:cover;"> -->
+<section id="projects">
+  <div class="section-label" data-i18n="section_projects">Work</div>
+  <h2 class="section-title reveal" data-i18n="title_projects">Selected <span>Projects</span></h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div style="position:relative;">
+        <div class="project-img-placeholder">
+          <div class="project-badge" data-i18n="proj1_badge">Fintech Research</div>
+          <div class="project-img-placeholder-icon">💸</div>
+          <div class="project-img-label">project image</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-title" data-i18n="proj1_title">TenPay Global — Optimising user-centric payment experience</div>
+        <div class="project-sub" data-i18n="proj1_sub">China · 2024</div>
+        <div class="project-desc" data-i18n="proj1_desc">Led qualitative and usability research for Tencent's cross-border payment product, turning merchant pain points into personas, user stories, and feature priorities that supported a 23% increase in B2B user conversion.</div>
+        <div class="project-links">
+          <a class="project-link" href="https://hail-fowl-0eb.notion.site/TenPay-Global-Optimising-user-centric-global-payment-experience-26d951dc405b8095afd4dbe5a4fbe29b" target="_blank" data-i18n="proj1_link1">Case Study ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div style="position:relative;">
+        <div class="project-img-placeholder">
+          <div class="project-badge" data-i18n="proj2_badge">Retail Research</div>
+          <div class="project-img-placeholder-icon">🛒</div>
+          <div class="project-img-label">project image</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-title" data-i18n="proj2_title">Costco China — Membership &amp; co-branded card diagnostic research</div>
+        <div class="project-sub" data-i18n="proj2_sub">China · 2022</div>
+        <div class="project-desc" data-i18n="proj2_desc">Researched member experience, renewal intent, and card conversion barriers through focus groups and co-creation workshops, then translated the findings into strategic recommendations across brand, channel, and membership design.</div>
+        <div class="project-links">
+          <a class="project-link" href="https://hail-fowl-0eb.notion.site/Costco-China-Membership-Co-branded-Card-Diagnostic-Research-32b951dc405b80738fdef8eaff0d4839" target="_blank" data-i18n="proj2_link1">Case Study ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div style="position:relative;">
+        <div class="project-img-placeholder project-img-real">
+          <div class="project-badge" data-i18n="proj3_badge">Startup</div>
+          <img class="project-cover-img" src="assets/findlocal-thumbnail.png" alt="FindLocal landing page thumbnail">
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-title" data-i18n="proj3_title">FindLocal — Trusted local guides for travelers in China</div>
+        <div class="project-sub" data-i18n="proj3_sub">London / China · 2025</div>
+        <div class="project-desc" data-i18n="proj3_desc">Built a startup concept and landing page for international travelers navigating China, focusing on language support, local payment guidance, and personalized local experiences.</div>
+        <div class="project-links">
+          <a class="project-link" href="https://findlocal.lovable.app" target="_blank" data-i18n="proj3_link1">Landing Page ↗</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="projects-footer reveal">
+    <a class="btn-outline" href="projects.html" data-i18n="projects_more">See More Projects ↗</a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<!-- TODO: Replace with your own experience, newest first. Add/remove .tl-item blocks as needed. -->
+<section id="experience">
+  <div class="section-label" data-i18n="section_exp">Career</div>
+  <h2 class="section-title reveal" data-i18n="title_exp">Experience <span>Timeline</span></h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-period">2023 – 2024</div>
+      <div class="tl-role" data-i18n="exp1_role">Senior Research Analyst · Consumer &amp; Product Insight</div>
+      <div class="tl-company">Ipsos · Guangzhou</div>
+      <div class="tl-desc" data-i18n="exp1_desc">Led mixed-methods projects across fintech, banking, and consumer sectors. Turned focus groups, IDIs, and survey analysis into product and growth recommendations, including work that supported a 23% increase in B2B conversion for Tencent TenPay.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-period">2021 – 2023</div>
+      <div class="tl-role" data-i18n="exp2_role">Junior Research Analyst · Market Research</div>
+      <div class="tl-company">Ipsos · Guangzhou</div>
+      <div class="tl-desc" data-i18n="exp2_desc">Designed and scripted quantitative studies spanning U&amp;A, brand tracking, and customer satisfaction. Supported campaign effectiveness work, user pain-point diagnosis, and product tracking for clients including banks, WeChat Pay, and Meiji.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<!-- TODO: Replace with your own education. Add/remove .edu-card blocks as needed. -->
+<section id="education">
+  <div class="section-label" data-i18n="section_edu">Academia</div>
+  <h2 class="section-title reveal" data-i18n="title_edu">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-period">2024 – 2025</div>
+      <div class="edu-school" data-i18n="edu1_school">Imperial College Business School</div>
+      <div class="edu-degree" data-i18n="edu1_degree">MSc in Strategic Marketing</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-period">2016 – 2020</div>
+      <div class="edu-school" data-i18n="edu2_school">The Ohio State University</div>
+      <div class="edu-degree" data-i18n="edu2_degree">BSc in Finance &amp; Business Administration</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<!-- TODO: Update skill categories and tags to match your actual toolkit -->
+<section id="skills">
+  <div class="section-label" data-i18n="section_skills">Tools</div>
+  <h2 class="section-title reveal" data-i18n="title_skills">Skills & <span>Stack</span></h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-cat" data-i18n="skill_cat1">Qualitative Research</div>
+      <div class="skill-tags">
+        <span class="skill-tag">IDIs</span>
+        <span class="skill-tag">Focus Groups</span>
+        <span class="skill-tag">Usability Testing</span>
+        <span class="skill-tag">Discussion Guides</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-cat" data-i18n="skill_cat2">Quantitative Research</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Survey Design</span>
+        <span class="skill-tag">Brand Tracking</span>
+        <span class="skill-tag">Campaign Effectiveness</span>
+        <span class="skill-tag">NPS</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-cat" data-i18n="skill_cat3">Analytics Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Excel</span>
+        <span class="skill-tag">SPSS</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">R</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-cat" data-i18n="skill_cat4">Digital Insight</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Semrush</span>
+        <span class="skill-tag">SimilarWeb</span>
+        <span class="skill-tag">Consumer Insight</span>
+        <span class="skill-tag">Data Storytelling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<!-- TODO: Update email, LinkedIn, and GitHub links -->
+<section id="contact">
+  <div class="section-label" data-i18n="section_contact">Connect</div>
+  <h2 class="section-title reveal" data-i18n="title_contact">Get in <span>Touch</span></h2>
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <p data-i18n="contact_desc">I'm actively seeking consumer insights, research, and strategy roles in the UK. If you'd like to connect about opportunities, projects, or ideas, feel free to reach out.</p>
+      <div class="contact-links">
+        <!-- TODO: Replace with your email -->
+        <a class="contact-link" href="mailto:jiajunye97@gmail.com">
+          <span class="contact-link-icon">✉</span>
+          jiajunye97@gmail.com
+        </a>
+        <a class="contact-link" href="tel:+4407388793498">
+          <span class="contact-link-icon">☎</span>
+          +44 07388793498
+        </a>
+        <!-- TODO: Replace with your LinkedIn handle -->
+        <a class="contact-link" href="https://linkedin.com/in/jiajun-ye" target="_blank">
+          <span class="contact-link-icon">in</span>
+          linkedin.com/in/jiajun-ye
+        </a>
+        <!-- TODO: Replace with your GitHub username -->
+        <a class="contact-link" href="https://github.com/jiajun-builds" target="_blank">
+          <span class="contact-link-icon">⌥</span>
+          github.com/jiajun-builds
+        </a>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label class="form-label" data-i18n="form_name">Name</label>
+        <input class="form-input" type="text" placeholder="Your name" id="f-name" data-i18n-placeholder="form_name_placeholder">
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="form_email">Email</label>
+        <input class="form-input" type="email" placeholder="your@email.com" id="f-email" data-i18n-placeholder="form_email_placeholder">
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="form_msg">Message</label>
+        <textarea class="form-textarea" placeholder="Hello, I'd like to connect..." id="f-msg" data-i18n-placeholder="form_msg_placeholder"></textarea>
+      </div>
+      <button class="form-submit" onclick="sendMsg()" data-i18n="form_send">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- TODO: Update footer year and name -->
+<footer>
+  <span>Jiajun Ye</span> · Designed with intention · <span>2026</span>
+</footer>
+
+<!-- GITHUB MODAL -->
+<!-- TODO: Update the footer link href to your GitHub profile -->
+<div id="github-modal" onclick="handleGithubModalBackdrop(event)">
+  <div class="github-panel" role="dialog" aria-modal="true" aria-labelledby="github-modal-title">
+    <div class="github-panel-header">
+      <div>
+        <div class="section-label" data-i18n="github_modal_label">Open Source</div>
+        <h2 id="github-modal-title" style="font-size:22px;font-weight:700;letter-spacing:-0.02em;" data-i18n="github_modal_title">GitHub Repos</h2>
+      </div>
+      <button class="btn-icon" onclick="closeGithubModal()" aria-label="Close" style="flex-shrink:0;">✕</button>
+    </div>
+    <div id="github-repos-body">
+      <div class="github-status" data-i18n="github_loading">Loading...</div>
+    </div>
+    <div class="github-panel-footer">
+      <a class="github-footer-link" href="https://github.com/jiajun-builds" target="_blank" data-i18n="github_modal_footer">View all on GitHub ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── i18n ──
+// TODO: Update ALL values in both `en` and `zh` to reflect your own content.
+// Every data-i18n="key" in the HTML maps to a key here.
+const i18n = {
+  en: {
+    nav_news: 'News', nav_projects: 'Projects', nav_experience: 'Experience',
+    nav_education: 'Education', nav_contact: 'Contact',
+    hero_tag: 'Consumer Insights · Research · Analytics',
+    hero_desc: 'Imperial College Business School MSc in Strategic Marketing graduate with 3+ years of market research and consumer insights experience across fintech, retail, and consumer sectors. Now seeking consumer insights, research, and strategy roles in the UK.',
+    btn_resume: '↓ Download CV', btn_contact: 'Get in Touch',
+    avatar_badge: '@ Imperial', scroll_hint: 'scroll',
+    section_news: 'Latest', section_projects: 'Work', section_exp: 'Career',
+    section_edu: 'Academia', section_skills: 'Tools', section_contact: 'Connect',
+    title_news: 'What\'s <span>New</span>',
+    title_projects: 'Selected <span>Projects</span>',
+    projects_more: 'See More Projects ↗',
+    title_exp: 'Experience <span>Timeline</span>',
+    title_edu: 'Education',
+    title_skills: 'Skills & <span>Stack</span>',
+    title_contact: 'Get in <span>Touch</span>',
+    news_1: '🔍 Graduated from Imperial and actively seeking <strong>consumer insights and analyst roles in the UK</strong>.',
+    news_2: '🎓 Started <strong>MSc in Strategic Marketing</strong> at <strong>Imperial College Business School</strong>.',
+    news_3: '📊 Joined <strong>Ipsos</strong> and began building cross-sector research experience in fintech, banking, and consumer insights.',
+    proj1_badge: 'Fintech Research',
+    proj1_title: 'TenPay Global — Optimising user-centric payment experience',
+    proj1_sub: 'China · 2024',
+    proj1_desc: 'Led qualitative and usability research for Tencent\'s cross-border payment product, turning merchant pain points into personas, user stories, and feature priorities that supported a 23% increase in B2B user conversion.',
+    proj1_link1: 'Case Study ↗',
+    proj2_badge: 'Retail Research',
+    proj2_title: 'Costco China — Membership & co-branded card diagnostic research',
+    proj2_sub: 'China · 2022',
+    proj2_desc: 'Researched member experience, renewal intent, and card conversion barriers through focus groups and co-creation workshops, then translated the findings into strategic recommendations across brand, channel, and membership design.',
+    proj2_link1: 'Case Study ↗',
+    proj3_badge: 'Startup',
+    proj3_title: 'FindLocal — Trusted local guides for travelers in China',
+    proj3_sub: 'London / China · 2025',
+    proj3_desc: 'Built a startup concept and landing page for international travelers navigating China, focusing on language support, local payment guidance, and personalized local experiences.',
+    proj3_link1: 'Landing Page ↗',
+    exp1_role: 'Senior Research Analyst · Consumer & Product Insight',
+    exp1_desc: 'Led mixed-methods projects across fintech, banking, and consumer sectors. Turned focus groups, IDIs, and survey analysis into product and growth recommendations, including work that supported a 23% increase in B2B conversion for Tencent TenPay.',
+    exp2_role: 'Junior Research Analyst · Market Research',
+    exp2_desc: 'Designed and scripted quantitative studies spanning U&A, brand tracking, and customer satisfaction. Supported campaign effectiveness work, user pain-point diagnosis, and product tracking for clients including banks, WeChat Pay, and Meiji.',
+    edu1_school: 'Imperial College Business School', edu1_degree: 'MSc in Strategic Marketing',
+    edu2_school: 'The Ohio State University', edu2_degree: 'BSc in Finance & Business Administration',
+    skill_cat1: 'Qualitative Research', skill_cat2: 'Quantitative Research',
+    skill_cat3: 'Analytics Tools', skill_cat4: 'Digital Insight',
+    contact_desc: 'I\'m actively seeking consumer insights, research, and strategy roles in the UK. If you\'d like to connect about opportunities, projects, or ideas, feel free to reach out.',
+    form_name: 'Name', form_email: 'Email', form_msg: 'Message', form_send: 'Send Message →',
+    form_name_placeholder: 'Your name',
+    form_email_placeholder: 'your@email.com',
+    form_msg_placeholder: 'Hello, I\'d like to connect...',
+    form_error: 'Please fill in all fields.',
+    // TODO: Update these role titles for the typing animation
+    typing_roles: ['Insight Analyst', 'Market Researcher', 'Data Storyteller'],
+    btn_github: '⌥ GitHub',
+    github_modal_label: 'Open Source',
+    github_modal_title: 'GitHub Repos',
+    github_modal_footer: 'View all on GitHub ↗',
+    github_repo_code: 'Code',
+    github_repo_live: 'Live ↗',
+    github_loading: 'Loading...',
+    github_error: 'Failed to load repos.'
+  },
+  zh: {
+    nav_news: '动态', nav_projects: '项目', nav_experience: '经历',
+    nav_education: '教育', nav_contact: '联系',
+    hero_tag: '消费者洞察 · 研究 · 分析',
+    hero_desc: 'Imperial College Business School 战略营销硕士毕业，拥有 3+ 年市场研究与消费者洞察经验，做过金融科技、零售与消费品项目，正在英国寻找消费者洞察、研究与策略相关岗位。',
+    btn_resume: '↓ 下载简历', btn_contact: '联系我',
+    avatar_badge: '@ Imperial', scroll_hint: '向下滚动',
+    section_news: '最新动态', section_projects: '精选项目', section_exp: '实习经历',
+    section_edu: '教育背景', section_skills: '技能工具', section_contact: '联系方式',
+    title_news: '最近 <span>动态</span>',
+    title_projects: '精选 <span>项目</span>',
+    projects_more: '查看更多项目 ↗',
+    title_exp: '工作 <span>经历</span>',
+    title_edu: '教育背景',
+    title_skills: '技能与 <span>工具</span>',
+    title_contact: '欢迎 <span>联系</span>',
+    news_1: '🔍 已从 Imperial 毕业，正在英国积极寻找<strong>消费者洞察与分析师岗位</strong>。',
+    news_2: '🎓 入读 <strong>Imperial College Business School</strong> 战略营销硕士项目。',
+    news_3: '📊 加入 <strong>Ipsos</strong>，开始积累金融科技、银行与消费者洞察方向的跨行业研究经验。',
+    proj1_badge: '金融科技研究',
+    proj1_title: 'TenPay Global — 优化跨境支付用户体验',
+    proj1_sub: '中国 · 2024',
+    proj1_desc: '主导腾讯跨境支付产品的定性研究与可用性测试，将商家痛点转化为 persona、用户故事和功能优先级建议，支持 B2B 用户转化提升 23%。',
+    proj1_link1: '案例研究 ↗',
+    proj2_badge: '零售研究',
+    proj2_title: 'Costco China — 会员体系与联名卡诊断研究',
+    proj2_sub: '中国 · 2022',
+    proj2_desc: '通过焦点小组与共创工作坊研究会员体验、续费意愿和联名卡转化障碍，并将发现整理为品牌、渠道与会员体系上的策略建议。',
+    proj2_link1: '案例研究 ↗',
+    proj3_badge: '创业项目',
+    proj3_title: 'FindLocal — 帮助旅行者在中国找到可信赖的本地向导',
+    proj3_sub: '伦敦 / 中国 · 2025',
+    proj3_desc: '围绕来华旅行者的语言障碍、本地支付与个性化体验需求，构思并搭建了一个创业项目 landing page。',
+    proj3_link1: '查看页面 ↗',
+    exp1_role: '高级研究分析师 · 消费者与产品洞察',
+    exp1_desc: '负责金融科技、银行与消费品行业的混合研究项目，将焦点小组、深访和问卷分析转化为产品与增长建议，其中包括支持腾讯 TenPay B2B 转化提升 23% 的研究工作。',
+    exp2_role: '初级研究分析师 · 市场研究',
+    exp2_desc: '设计并编写 U&A、品牌追踪和客户满意度等定量研究，支持银行营销效果评估、微信支付用户痛点诊断以及明治新品上市追踪等项目。',
+    edu1_school: 'Imperial College Business School', edu1_degree: '战略营销硕士',
+    edu2_school: 'The Ohio State University', edu2_degree: '金融与工商管理学士',
+    skill_cat1: '定性研究', skill_cat2: '定量研究',
+    skill_cat3: '分析工具', skill_cat4: '数字洞察',
+    contact_desc: '我正在英国积极寻找消费者洞察、研究与策略相关岗位。如果你想聊机会、项目或想法，欢迎联系我。',
+    form_name: '姓名', form_email: '邮箱', form_msg: '留言', form_send: '发送消息 →',
+    form_name_placeholder: '你的姓名',
+    form_email_placeholder: '你的邮箱',
+    form_msg_placeholder: '你好，想和你联系一下……',
+    form_error: '请先填写完整信息。',
+    // TODO: 更新为你自己的角色标签
+    typing_roles: ['洞察分析师', '市场研究员', '数据叙事者'],
+    btn_github: '⌥ GitHub',
+    github_modal_label: '开源项目',
+    github_modal_title: 'GitHub 仓库',
+    github_modal_footer: '在 GitHub 查看全部 ↗',
+    github_repo_code: '代码',
+    github_repo_live: '演示 ↗',
+    github_loading: '加载中...',
+    github_error: '加载失败'
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.setAttribute('data-lang', lang);
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  const t = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (t[key] !== undefined) el.placeholder = t[key];
+  });
+  startTyping();
+  localStorage.setItem('tw-lang', lang);
+  if (_githubReposCache) renderGithubRepos();
+}
+
+// ── TYPING ──
+let typingTimer;
+function startTyping() {
+  clearTimeout(typingTimer);
+  const el = document.getElementById('typing-text');
+  const roles = i18n[currentLang].typing_roles;
+  let ri = 0, ci = 0, deleting = false;
+  el.textContent = '';
+  function tick() {
+    const word = roles[ri];
+    if (!deleting) {
+      el.textContent = word.slice(0, ci + 1); ci++;
+      if (ci === word.length) { deleting = true; typingTimer = setTimeout(tick, 1800); return; }
+    } else {
+      el.textContent = word.slice(0, ci - 1); ci--;
+      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+    }
+    typingTimer = setTimeout(tick, deleting ? 60 : 90);
+  }
+  tick();
+}
+
+// ── THEME ──
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('theme-btn').textContent = isDark ? '☾' : '☀';
+  localStorage.setItem('tw-theme', isDark ? 'light' : 'dark');
+}
+
+// ── PARTICLES ──
+function initParticles() {
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H, dots = [];
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+    dots = Array.from({length: 80}, () => ({
+      x: Math.random()*W, y: Math.random()*H,
+      vx: (Math.random()-0.5)*0.3, vy: (Math.random()-0.5)*0.3,
+      r: Math.random()*1.5+0.5
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const accent = isDark ? '143,167,218' : '10,21,48';
+    dots.forEach(d => {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0) d.x = W; if (d.x > W) d.x = 0;
+      if (d.y < 0) d.y = H; if (d.y > H) d.y = 0;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(${accent},0.5)`; ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', resize);
+  resize(); draw();
+}
+
+// ── SCROLL REVEAL ──
+// Add class="reveal" to any block-level element to animate it in on scroll.
+function initReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .news-item, .project-card, .tl-item, .edu-card, .skill-group').forEach(el => obs.observe(el));
+}
+
+document.querySelectorAll('.project-card').forEach((card, i) => { card.style.transitionDelay = (i * 0.1) + 's'; });
+document.querySelectorAll('.tl-item').forEach((item, i) => { item.style.transitionDelay = (i * 0.07) + 's'; });
+
+// ── CONTACT FORM ──
+// TODO: Replace the email address below with yours
+function sendMsg() {
+  const name = document.getElementById('f-name').value;
+  const email = document.getElementById('f-email').value;
+  const msg = document.getElementById('f-msg').value;
+  if (!name || !email || !msg) { alert(i18n[currentLang].form_error); return; }
+  const subject = encodeURIComponent(`Message from ${name} via portfolio`);
+  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+  window.open(`mailto:jiajunye97@gmail.com?subject=${subject}&body=${body}`);
+}
+
+// ── RESUME DOWNLOAD ──
+// TODO: Place your resume PDF in this folder and update the filename here
+function downloadResume() {
+  const a = document.createElement('a');
+  a.href = 'Jiajun_Ye_Resume.docx';
+  a.download = 'Jiajun_Ye_Resume.docx';
+  a.click();
+}
+
+// ── GITHUB MODAL ──
+let _githubReposCache = null;
+
+function openGithubModal() {
+  document.getElementById('github-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.addEventListener('keydown', handleGithubEsc);
+  if (!_githubReposCache) loadGithubRepos();
+}
+function closeGithubModal() {
+  document.getElementById('github-modal').classList.remove('open');
+  document.body.style.overflow = '';
+  document.removeEventListener('keydown', handleGithubEsc);
+}
+function handleGithubModalBackdrop(e) {
+  if (e.target === document.getElementById('github-modal')) closeGithubModal();
+}
+function handleGithubEsc(e) { if (e.key === 'Escape') closeGithubModal(); }
+
+// TODO: Replace 'yourusername' with your actual GitHub username
+async function loadGithubRepos() {
+  const body = document.getElementById('github-repos-body');
+  const t = i18n[currentLang];
+  body.innerHTML = `<div class="github-status">${t.github_loading}</div>`;
+  try {
+    const res = await fetch('https://api.github.com/users/jiajun-builds/repos?sort=updated&per_page=30');
+    if (!res.ok) throw new Error('API error');
+    const repos = await res.json();
+    _githubReposCache = repos.filter(r => r.name !== 'jiajun-builds.github.io' && !r.fork);
+    renderGithubRepos();
+  } catch (err) {
+    body.innerHTML = `<div class="github-status">${t.github_error}</div>`;
+  }
+}
+
+function getLiveUrl(repo) {
+  if (repo.homepage) {
+    try { const u = new URL(repo.homepage); if (u.protocol === 'https:' || u.protocol === 'http:') return repo.homepage; } catch (_) {}
+  }
+  if (repo.has_pages) return `https://jiajun-builds.github.io/${repo.name}`;
+  return null;
+}
+
+function renderGithubRepos() {
+  if (!_githubReposCache) return;
+  const t = i18n[currentLang];
+  const body = document.getElementById('github-repos-body');
+  const grid = document.createElement('div');
+  grid.className = 'github-repos-grid';
+  _githubReposCache.forEach(repo => {
+    const liveUrl = getLiveUrl(repo);
+    const card = document.createElement('div');
+    card.className = 'github-repo-card';
+    card.innerHTML = `
+      <div class="github-repo-name">${repo.name}</div>
+      <div class="github-repo-desc">${repo.description || '—'}</div>
+      <div class="github-repo-meta">
+        ${repo.language ? `<span class="github-lang-badge">${repo.language}</span>` : ''}
+        ${repo.stargazers_count > 0 ? `<span class="github-stars">⭐ ${repo.stargazers_count}</span>` : ''}
+      </div>
+      <div class="github-repo-links">
+        <a class="github-link-code" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${t.github_repo_code}</a>
+        ${liveUrl ? `<a class="github-link-live" href="${liveUrl}" target="_blank" rel="noopener noreferrer">${t.github_repo_live}</a>` : ''}
+      </div>`;
+    grid.appendChild(card);
+  });
+  body.innerHTML = '';
+  body.appendChild(grid);
+}
+
+// ── INIT ──
+const savedTheme = localStorage.getItem('tw-theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+document.getElementById('theme-btn').textContent = savedTheme === 'dark' ? '☀' : '☾';
+
+const savedLang = localStorage.getItem('tw-lang') || 'en';
+setLang(savedLang);
+initParticles();
+initReveal();
+</script>
+
+</body>
+</html>
